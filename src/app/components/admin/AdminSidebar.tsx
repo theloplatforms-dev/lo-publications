@@ -105,8 +105,9 @@ import {
   Users, 
   PenTool, 
   FileText, 
-  MessageSquare, 
-  LogOut, 
+  MessageSquare,
+  Mail,
+  LogOut,
   Menu, 
   X 
 } from "lucide-react";
@@ -119,6 +120,7 @@ const navItems = [
   { id: "authors", name: "Authors", href: "/admin/authors", icon: PenTool },
   { id: "testimonials", name: "Testimonials", href: "/admin/testimonials", icon: MessageSquare },
   { id: "submissions", name: "Manuscript Submissions", href: "/admin/submissions", icon: FileText },
+  { id: "leads", name: "Leads & Follow-ups", href: "/admin/leads", icon: Mail },
 ];
 
 export default function AdminSidebar() {

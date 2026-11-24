@@ -35,7 +35,8 @@ const formSchema = z.object({
 
 type FormData = z.infer<typeof formSchema>;
 
-const MAX_FILE_MB = 10;
+// Attachments travel inside the request body, and Vercel caps that at 4.5MB.
+const MAX_FILE_MB = 3;
 const ALLOWED_TYPES = [
   "application/pdf",
   "application/msword",
@@ -50,6 +51,7 @@ export default function ContactPage() {
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [attachment, setAttachment] = useState<File | null>(null);
   const [attachmentError, setAttachmentError] = useState<string | null>(null);
+  const [honeypot, setHoneypot] = useState("");
 
   const {
     register,
@@ -110,26 +112,20 @@ const onSubmit = async (data: FormData) => {
       };
     }
 
-    // 2. Build the Web3Forms payload
-    const payload = {
-      access_key:"f0aaf03b-9435-4b89-92ff-056b1e7cf0b1",
-      subject: `[Contact] ${data.messageType} — ${data.name}`,
-      from_name: "LO Publications Contact Form",
-      name: data.name,
-      email: data.email,
-      message_type: data.messageType,
-      message: data.message,
-      attachment: attachmentPayload,
-    };
-
-    // 3. Send to Web3Forms
-    const res = await fetch("https://api.web3forms.com/submit", {
+    // 2. Send to our API: emails the team inbox, thanks the sender,
+    //    and adds them to the follow-up list.
+    const res = await fetch("/api/leads", {
       method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        Accept: "application/json",
-      },
-      body: JSON.stringify(payload),
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        source: "contact",
+        name: data.name,
+        email: data.email,
+        messageType: data.messageType,
+        message: data.message,
+        attachment: attachmentPayload,
+        website: honeypot,
+      }),
     });
 
     const result = await res.json();
@@ -339,6 +335,17 @@ const onSubmit = async (data: FormData) => {
                 </motion.div>
               ) : (
                 <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
+                  {/* Honeypot: hidden from people, bots fill it in */}
+                  <input
+                    type="text"
+                    name="website"
+                    tabIndex={-1}
+                    autoComplete="off"
+                    aria-hidden="true"
+                    className="hidden"
+                    value={honeypot}
+                    onChange={(e) => setHoneypot(e.target.value)}
+                  />
                   {/* Error banner */}
                   {submitError && (
                     <div className="flex items-start gap-3 p-4 rounded-2xl bg-red-50 border border-red-100">
@@ -429,7 +436,7 @@ const onSubmit = async (data: FormData) => {
                     <label className="block text-sm font-medium text-gray-700 mb-2">
                       Attachment{" "}
                       <span className="text-gray-400 font-normal">
-                        (optional, max 10MB)
+                        (optional, max {MAX_FILE_MB}MB)
                       </span>
                     </label>
 

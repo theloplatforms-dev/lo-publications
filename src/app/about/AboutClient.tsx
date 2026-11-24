@@ -126,6 +126,8 @@ export default function AboutClient() {
                   >
                     {line}
                   </motion.span>
+                  {/* Space so search engines read "Stories That Illuminate the Soul", not run-together words */}
+                  {i < 2 && " "}
                 </span>
               ))}
             </h1>

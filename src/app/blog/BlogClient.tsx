@@ -6,6 +6,7 @@ import Link from 'next/link';
 import { ArrowRight, Clock, Calendar, User, TrendingUp, X } from 'lucide-react';
 import { gsap } from 'gsap';
 import type { BlogPost } from '@/app/data/blog';
+import NewsletterForm from '@/app/components/NewsletterForm';
 
 const POSTS_PER_PAGE = 12;
 
@@ -307,14 +308,7 @@ export default function BlogClient({ blogPosts }: { blogPosts: BlogPost[] }) {
                 <p className="text-gray-400 mb-6 text-sm">
                   Weekly guides on publishing, book marketing &amp; writing craft.
                 </p>
-                <input
-                  type="email"
-                  placeholder="Your email"
-                  className="w-full bg-white/10 border border-white/20 rounded-2xl px-5 py-3.5 mb-3 focus:outline-none focus:border-red-500"
-                />
-                <button className="w-full bg-red-600 hover:bg-red-700 py-3.5 rounded-2xl font-medium transition">
-                  Subscribe
-                </button>
+                <NewsletterForm />
               </div>
 
             </div>

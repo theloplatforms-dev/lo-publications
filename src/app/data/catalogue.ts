@@ -225,8 +225,8 @@ const AUTHORS: { name: string; slug?: string; photo?: string; books: Entry[] }[]
     ],
   },
   {
-    name: "Dr Olakunle Jaiyesimi",
-    slug: "olakunle-jaiyesimi",
+    name: "Dr Olukunle Oluwasemowo",
+    slug: "olukunle-oluwasemowo",
     books: [
       ["The Boy Who Ran Seven Miles", "education"],
       ["See The Bee", "picture"],
@@ -263,8 +263,8 @@ const AUTHORS: { name: string; slug?: string; photo?: string; books: Entry[] }[]
 
   // ──────────────────────── Minimal-profile authors (no bio in doc) ────────────────────────
   {
-    name: "Adaeze Oba",
-    slug: "adaeze-oba",
+    name: "Adaeze Obasuyi",
+    slug: "adaeze-obasuyi",
     books: [["ABC of Wellness", "health"]],
   },
   {
@@ -273,8 +273,8 @@ const AUTHORS: { name: string; slug?: string; photo?: string; books: Entry[] }[]
     books: [["Who Is the Boss? A Humankind Blind Spot Investigation on Device Use", "tech"]],
   },
   {
-    name: "Chinwedu Madu",
-    slug: "chinwedu-madu",
+    name: "Chinwendu Achilefu Madu",
+    slug: "chinwendu-achilefu-madu",
     books: [
       ["BALD", "fiction"],
       ["My Winterized Home", "fiction"],

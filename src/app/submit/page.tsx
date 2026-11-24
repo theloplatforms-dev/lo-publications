@@ -108,6 +108,29 @@ export default function SubmitManuscriptPage() {
 
       if (insertError) throw insertError;
 
+      // Email the team + thank the author + start follow-ups. The submission is
+      // already saved, so an email hiccup shouldn't show the author an error.
+      try {
+        await fetch("/api/leads", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            source: "manuscript",
+            name: data.fullName,
+            email: data.email,
+            bookTitle: data.bookTitle,
+            details: {
+              "Author bio": data.authorBio || "",
+              "Manuscript summary": data.manuscriptSummary || "",
+              "Why LO Publications": data.whyLO || "",
+              "Sample file (link valid 7 days)": sampleUrl || "",
+            },
+          }),
+        });
+      } catch (emailErr) {
+        console.error("Submission email failed:", emailErr);
+      }
+
       setSubmitSuccess(true);
       reset();
       setFile(null);

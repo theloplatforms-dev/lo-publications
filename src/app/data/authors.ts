@@ -87,46 +87,18 @@ const authorProfiles: FeaturedAuthor[] = [
     bio: "Temitope Soewu is a lawyer, writer, and speaker with a growing interest in family systems, identity, womanhood, and personal development.",
     mission:
       "To explore the lasting influence of family structure, birth order, and inherited expectations on identity, relationships, and emotional well-being through honest storytelling.",
-    quote:
-      "The publishing team helped me transform my deeply personal manuscript into a professionally published memoir. Their expertise and sensitivity made all the difference.",
-    featured: true,
-    books: [
-      {
-        title: "The Crown and the Burden",
-        slug: "the-crown-and-the-burden",
-        genre: "Memoir / Literary Nonfiction",
-        coverImage: "/covers/web/the-crown-and-the-burden.webp",
-        synopsis:
-          "A reflective memoir that explores identity, family dynamics, birth order, resilience, forgiveness, and healing through the author's experience as a firstborn daughter in a Nigerian polygamous household.",
-        publishedDate: "2025-02-20",
-        formats: ["Paperback", "Amazon"],
-        highlights: [
-          "Global print distribution via Amazon",
-          "Five-stage professional editorial development",
-          "Released on the author's birthday",
-        ],
-      },
-    ],
-    journey: {
-      challenges: [
-        "Documenting sensitive family experiences",
-        "Balancing personal truth with privacy",
-        "Structuring a narrative that spans decades",
-        "Navigating publishing as a first-time author",
-      ],
-      support: [
-        "Comprehensive five-stage manuscript editing",
-        "Custom cover design reflecting the memoir's theme",
-        "ISBN and copyright registration",
-        "Amazon publication setup",
-      ],
-    },
+    // No photo yet, so kept out of the showcase and reviews (no book write-up or quote).
+    // Her book stays in the catalogue (catalogue.ts).
+    quote: "",
+    featured: false,
+    books: [],
+    journey: { challenges: [], support: [] },
   },
   {
     slug: "omolara-adeola",
     legacySlug: "a-visit-to-aunt-ngozi-omolara-adeola",
     name: "Omolara Adeola",
-    photo: "/authors/web/adeola-adekoya.webp",
+    photo: "/authors/web/omolara-adeola.webp",
     profession: "Educator, Author, and Motivational Speaker",
     bio: "Omolara Adeola is a seasoned educator, leader, and motivational speaker — a force to be reckoned with in the education sector. With over thirteen years of experience across primary and secondary education, she has established herself as a teacher of teachers, inspiring generations of students and educators alike. She holds a Master's degree in International Business Management from Sheffield Hallam University, UK, and a Certificate of Participation in Management from IESEG School of Management, France, bringing a unique global perspective to her work. She also holds a Bachelor of Education in English Language & Literature from Tai Solarin University of Education, Nigeria, and is a registered and chartered teacher with the Teachers Registration Council of Nigeria (TRCN). Known among her peers as a teacher of teachers, Omolara has trained, mentored, and inspired many to rediscover the joy and dignity of the teaching profession. Beyond her professional achievements, she is a devoted wife and mother — she often describes her family as her greatest ministry and the foundation that grounds her calling to educate, empower, and lead with integrity.",
     mission:
@@ -280,8 +252,20 @@ const authorProfiles: FeaturedAuthor[] = [
       "To preserve family stories, values, and legacy through writing, and to inspire mothers to embrace their journey with grace, strength, and joy.",
     quote:
       "A mother's story is never just her own — it is a legacy handed down to the generations that follow.",
-    featured: false,
-    books: [],
+    featured: true,
+    books: [
+      {
+        title: "A Mother's Memoir: A Mother's Journey from the Beginning",
+        slug: "a-mothers-memoir-a-mothers-journey-from-the-beginning",
+        genre: "Memoir / Motherhood",
+        coverImage: "/covers/web/a-mothers-memoir-a-mothers-journey-from-the-beginning.webp",
+        synopsis:
+          "Personal reflections, heartfelt insights, and timeless lessons that inspire mothers to embrace their journey with grace, strength, and joy.",
+        publishedDate: "2025-06-01",
+        formats: ["Print"],
+        highlights: [],
+      },
+    ],
     journey: { challenges: [], support: [] },
   },
   {
@@ -327,11 +311,11 @@ const authorProfiles: FeaturedAuthor[] = [
     journey: { challenges: [], support: [] },
   },
   {
-    slug: "olakunle-jaiyesimi",
-    legacySlug: "the-boy-who-ran-seven-miles-olakunle-jaiyesimi",
-    name: "Dr Olakunle Jaiyesimi",
+    slug: "olukunle-oluwasemowo",
+    legacySlug: "the-boy-who-ran-seven-miles-olukunle-oluwasemowo",
+    name: "Dr Olukunle Oluwasemowo",
     profession: "Health Researcher, Scientist, and Creative Author",
-    bio: "Dr Olakunle Jaiyesimi focuses on a holistic approach to health research and applies untargeted metabolomics to develop solutions that benefit humans, using creative art to express his scientific thoughts. He is also the co-author of children's titles including See the Bees and The Ant and the Termite, blending science and storytelling for young readers.",
+    bio: "Dr Olukunle Oluwasemowo focuses on a holistic approach to health research and applies untargeted metabolomics to develop solutions that benefit humans, using creative art to express his scientific thoughts. He is also the co-author of children's titles including See the Bees and The Ant and the Termite, blending science and storytelling for young readers.",
     mission:
       "To use science and storytelling together to help young readers discover the wonder of the natural world.",
     quote:
@@ -355,11 +339,11 @@ const authorProfiles: FeaturedAuthor[] = [
     journey: { challenges: [], support: [] },
   },
   {
-    slug: "chinwedu-madu",
-    legacySlug: "bald-chinwedu-madu",
-    name: "Chinwedu Madu",
+    slug: "chinwendu-achilefu-madu",
+    legacySlug: "chinwedu-madu",
+    name: "Chinwendu Achilefu Madu",
     profession: "Author and Storyteller",
-    bio: "Chinwedu Madu is a Nigerian fiction writer whose work explores family, migration, illness, and the quiet courage of ordinary people. Her titles include BALD, My Winterized Home, and The Long Trek.",
+    bio: "Chinwendu Achilefu Madu is a Nigerian fiction writer whose work explores family, migration, illness, and the quiet courage of ordinary people. Her titles include BALD, My Winterized Home, and The Long Trek.",
     mission:
       "To tell honest stories about family, migration, and the resilience of ordinary people.",
     quote:
@@ -369,11 +353,11 @@ const authorProfiles: FeaturedAuthor[] = [
     journey: { challenges: [], support: [] },
   },
   {
-    slug: "adaeze-oba",
-    legacySlug: "abc-of-wellness-adaeze-oba",
-    name: "Adaeze Oba",
+    slug: "adaeze-obasuyi",
+    legacySlug: "adaeze-oba",
+    name: "Adaeze Obasuyi",
     profession: "Author and Wellness Advocate",
-    bio: "Adaeze Oba is a wellness advocate and author of ABC of Wellness, a practical, accessible guide to everyday health — from nutrition and movement to sleep, stress, and self-care.",
+    bio: "Adaeze Obasuyi is a wellness advocate and author of ABC of Wellness, a practical, accessible guide to everyday health — from nutrition and movement to sleep, stress, and self-care.",
     mission:
       "To make everyday wellness simple, practical, and accessible to everyone.",
     quote:

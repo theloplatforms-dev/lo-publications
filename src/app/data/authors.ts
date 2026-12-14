@@ -357,7 +357,7 @@ const authorProfiles: FeaturedAuthor[] = [
     legacySlug: "adaeze-oba",
     name: "Adaeze Obasuyi",
     profession: "Author and Wellness Advocate",
-    bio: "Adaeze Obasuyi is a wellness advocate and author of ABC of Wellness, a practical, accessible guide to everyday health — from nutrition and movement to sleep, stress, and self-care.",
+    bio: "Adaeze Obasuyi is a wellness advocate and author of The ABCs of Wellness Through Biblical Wisdom, a practical, accessible guide to everyday health — from nutrition and movement to sleep, stress, and self-care.",
     mission:
       "To make everyday wellness simple, practical, and accessible to everyone.",
     quote:

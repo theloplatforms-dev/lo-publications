@@ -1,7 +1,7 @@
 // Merges books, authors and testimonials added in the admin portal (Supabase)
 // with the hardcoded catalogue in data/catalogue.ts and data/authors.ts.
 // Pure and isomorphic: the server fetches the rows, this file shapes them.
-import { featuredAuthors, type AuthorBook, type FeaturedAuthor } from "./authors";
+import { featuredAuthors, pickShowcase, type AuthorBook, type FeaturedAuthor } from "./authors";
 import {
   AUTHOR_DIRECTORY,
   CATALOGUE,
@@ -212,7 +212,8 @@ export function mergeContent({ authors, books, testimonials }: DbRows): SiteCont
     catalogueAuthors: directory.map((a) => a.name),
     authorDirectory: directory,
     featuredAuthors: featured,
-    showcaseAuthors: featured.filter((a) => a.books.length > 0),
+    // Homepage Featured Authors list: fixed selection and order (SHOWCASE_ORDER in data/authors.ts)
+    showcaseAuthors: pickShowcase(featured),
     reviews: [...testimonialReviews, ...authorReviews],
   };
 }

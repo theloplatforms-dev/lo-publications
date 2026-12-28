@@ -239,7 +239,21 @@ const authorProfiles: FeaturedAuthor[] = [
     quote:
       "Ministry is not just about the pulpit — it is about raising up mature, capable, and faithful followers of Jesus who carry their calling into every sphere of life.",
     featured: false,
-    books: [],
+    books: [
+      {
+        // Already in the catalogue (data/catalogue.ts) with this cover; written up
+        // here so Bishop Dibal can appear in the homepage Featured Authors list.
+        title: "The 5-Star Woman",
+        slug: "the-5-star-woman",
+        genre: "Leadership and Personal Development",
+        coverImage: "/covers/web/the-5-star-woman.webp",
+        // Taken from the subtitle on the book's cover
+        synopsis: "A scriptural blueprint for godly character, purpose, and dominion.",
+        publishedDate: "", // publication date not on file yet
+        formats: [],
+        highlights: [],
+      },
+    ],
     journey: { challenges: [], support: [] },
   },
   {
@@ -369,7 +383,8 @@ const authorProfiles: FeaturedAuthor[] = [
   {
     slug: "david-cross",
     legacySlug: "novi-sa-protocol-david-cross",
-    name: "Ayokunle Bamigboye",
+    // "David Cross" is the name printed on the Novi Sad Protocol cover and used in the catalogue
+    name: "David Cross",
     photo: "/authors/web/david-cross.webp",
     profession: "Author and Business Writer",
     bio: "Ayokunle Bamigboye is the author of Novi SA Protocol, a business title exploring professional protocols, strategy, and operational excellence in the modern marketplace.",
@@ -378,7 +393,21 @@ const authorProfiles: FeaturedAuthor[] = [
     quote:
       "Strategy is only half the work — protocol is how strategy becomes reality.",
     featured: false,
-    books: [],
+    books: [
+      {
+        // Already in the catalogue (data/catalogue.ts) with this cover; written up
+        // here so David Cross can appear in the homepage Featured Authors list.
+        title: "Novi Sad Protocol",
+        slug: "novi-sad-protocol",
+        genre: "Fiction and Literary Works",
+        coverImage: "/covers/web/novi-sad-protocol.webp",
+        // Taken from the tagline on the book's cover
+        synopsis: "One stolen device. One city on the brink.",
+        publishedDate: "", // publication date not on file yet
+        formats: [],
+        highlights: [],
+      },
+    ],
     journey: { challenges: [], support: [] },
   },
   {
@@ -404,8 +433,28 @@ export const featuredAuthors: FeaturedAuthor[] = authorProfiles.map((author) => 
   books: author.books.map((book) => ({ ...book, coverImage: coverFor(book.slug, book.coverImage) })),
 }));
 
-// Authors whose book is written up above; sections that show book details use these
-export const showcaseAuthors = featuredAuthors.filter((author) => author.books.length > 0);
+// ───────────────────────── FEATURED AUTHORS LIST ─────────────────────────
+// Which authors appear in the homepage "Featured Authors" list (and the About
+// page covers), and in what order. Each one needs a book written up above.
+// To feature someone else, add their slug here; to drop someone, remove it.
+// The mix is deliberate, so the list reflects the range of our authors.
+export const SHOWCASE_ORDER = [
+  "layo-obidike",              // Rhapsody of Love
+  "david-cross",               // Novi Sad Protocol
+  "oluwaseun-deborah-adebayo", // Names I've Worn
+  "jesse-dibal",               // The 5-Star Woman
+  "olutoyosi-oluwole",         // A Mother's Memoir
+];
+
+// Picks the listed authors, in list order, skipping any without a written-up book
+export function pickShowcase(authors: FeaturedAuthor[]): FeaturedAuthor[] {
+  return SHOWCASE_ORDER
+    .map((slug) => authors.find((author) => author.slug === slug))
+    .filter((author): author is FeaturedAuthor => !!author && author.books.length > 0);
+}
+
+// Authors shown in the Featured Authors list (see SHOWCASE_ORDER)
+export const showcaseAuthors = pickShowcase(featuredAuthors);
 
 export function findAuthor(slug: string) {
   return featuredAuthors.find(
